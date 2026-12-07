@@ -1,19 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    webpack(config, options) {
-        config.module.rules.push({
-          test: /\.(ogg|mp3|wav|mpe?g)$/i,
-          use: [
-            {
-              loader: 'url-loader',
-              options: {
-                name: '[name]-[hash].[ext]',
-              },
-            },
-          ],
-        });
-        return config;
+  turbopack: {
+    rules: {
+      // Importing an audio file returns its URL (replaces the old webpack url-loader rule)
+      "*.{ogg,mp3,wav,mpeg,mpg}": {
+        type: "asset",
       },
+    },
+  },
 };
 
 export default nextConfig;

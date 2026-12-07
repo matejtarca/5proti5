@@ -2,13 +2,12 @@ import { notFound } from "next/navigation";
 import Music from "./Music";
 import prisma from "@/services/prisma";
 
-export default async function Page({
-  params: { gameId },
-  searchParams,
-}: {
-  params: { gameId: string };
-  searchParams?: { [key: string]: string | string[] | undefined };
+export default async function Page(props: {
+  params: Promise<{ gameId: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const { gameId } = await props.params;
+  const searchParams = await props.searchParams;
   if (!searchParams?.nextRoundId) {
     notFound();
   }
