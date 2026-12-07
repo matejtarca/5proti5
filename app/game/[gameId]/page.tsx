@@ -2,16 +2,17 @@ import prisma from "@/services/prisma";
 import { notFound, redirect } from "next/navigation";
 
 export default async function Page({
-  params: { gameId },
+  params,
 }: {
-  params: { gameId: string };
+  params: Promise<{ gameId: string }>;
 }) {
+  const { gameId } = await params;
   const game = await prisma.game.findUnique({
     where: {
       id: Number(gameId),
     },
     include: {
-      rounds: true,
+      rounds: { orderBy: { index: "asc" }, take: 1 },
     },
   });
 
@@ -19,7 +20,7 @@ export default async function Page({
     notFound();
   }
 
-  const firstRoundId = game.rounds[0].id;
+  const firstRoundId = game.rounds[0]?.id;
 
   if (!firstRoundId) {
     notFound();

@@ -22,6 +22,13 @@ export default async function Home() {
             Start game
           </Link>
         )}
+        <Link
+          href="/admin"
+          className="text-white text-xl opacity-60 hover:opacity-100"
+          style={{ textShadow: "1px 1px 2px black" }}
+        >
+          Admin
+        </Link>
       </main>
     </div>
   );

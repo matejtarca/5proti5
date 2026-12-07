@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import GameScreen from "./GameScreen";
 
 export default async function Page({
-  params: { gameId, roundId },
+  params,
 }: {
-  params: { gameId: string; roundId: string };
+  params: Promise<{ gameId: string; roundId: string }>;
 }) {
+  const { gameId, roundId } = await params;
   const round = await prisma.round.findUnique({
     where: {
       id: Number(roundId),
@@ -16,7 +17,7 @@ export default async function Page({
       answers: true,
       game: {
         include: {
-          teams: true,
+          teams: { orderBy: { id: "asc" } },
         },
       },
     },

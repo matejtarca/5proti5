@@ -4,16 +4,17 @@ import { notFound } from "next/navigation";
 import WinningEffect from "./WinningEffect";
 
 export default async function Page({
-  params: { gameId },
+  params,
 }: {
-  params: { gameId: string };
+  params: Promise<{ gameId: string }>;
 }) {
+  const { gameId } = await params;
   const game = await prisma.game.findUnique({
     where: {
       id: Number(gameId),
     },
     include: {
-      teams: true,
+      teams: { orderBy: { id: "asc" } },
     },
   });
 

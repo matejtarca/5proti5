@@ -236,9 +236,9 @@ export default function GameScreen(props: Props) {
 
   return (
     <div className="flex flex-col w-screen items-center h-[99vh] ">
-      <div className="grow-[2]"></div>
+      <div className="grow-2"></div>
       <ScoreBox score={currentScore * modifier} />
-      <div className="grow-[1]"></div>
+      <div className="grow"></div>
       <div
         className="flex flex-col w-[1200px] text-3xl text-white"
         style={{ textShadow: "1px 1px 2px black" }}
@@ -252,7 +252,7 @@ export default function GameScreen(props: Props) {
                 >
                   <div>{answer.index}.</div>
                   <div className="ml-4">{answer.answer}</div>
-                  <div className="flex-grow"></div>
+                  <div className="grow"></div>
                   <div className="bg-[#FBB53C] py-1 w-[60px] text-right pr-2">
                     <div>{answer.points}</div>
                   </div>
@@ -278,7 +278,7 @@ export default function GameScreen(props: Props) {
           </div>
         </div>
       </div>
-      <div className="grow-[10]"></div>
+      <div className="grow-10"></div>
       <div className="flex flex-row w-[1200px] justify-between items-end">
         <div className="flex flex-col items-center gap-2">
           <ScoreBox
@@ -298,7 +298,7 @@ export default function GameScreen(props: Props) {
           />
         </div>
       </div>
-      <div className="grow-[2]"></div>
+      <div className="grow-2"></div>
       {showBigError && (
         <div className="absolute bottom-10">
           <ErrorCircle isLarge />

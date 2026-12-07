@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
-import Particles, { initParticlesEngine } from "@tsparticles/react";
-import { type ISourceOptions } from "@tsparticles/engine";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
+import { type Engine, type ISourceOptions } from "@tsparticles/engine";
 import { loadFull } from "tsparticles";
 
-export default function WinningEffect() {
-  const [init, setInit] = useState(false);
+// Must be a stable reference: ParticlesProvider runs it once per app lifetime
+const initParticles = async (engine: Engine) => {
+  await loadFull(engine);
+};
 
-  // this should be run only once per application lifetime
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadFull(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
+export default function WinningEffect() {
 
   const options: ISourceOptions = useMemo(
     () => ({
@@ -176,9 +171,10 @@ export default function WinningEffect() {
     []
   );
 
-  if (init) {
-    return <Particles id="tsparticles" options={options} />;
-  }
-
-  return <></>;
+  // ParticlesProvider renders its children only after the engine is initialized
+  return (
+    <ParticlesProvider init={initParticles}>
+      <Particles id="tsparticles" options={options} />
+    </ParticlesProvider>
+  );
 }
