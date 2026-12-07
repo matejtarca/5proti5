@@ -36,16 +36,19 @@ export type GameSumAggregateOutputType = {
 
 export type GameMinAggregateOutputType = {
   id: number | null
+  name: string | null
   createdAt: Date | null
 }
 
 export type GameMaxAggregateOutputType = {
   id: number | null
+  name: string | null
   createdAt: Date | null
 }
 
 export type GameCountAggregateOutputType = {
   id: number
+  name: number
   createdAt: number
   _all: number
 }
@@ -61,16 +64,19 @@ export type GameSumAggregateInputType = {
 
 export type GameMinAggregateInputType = {
   id?: true
+  name?: true
   createdAt?: true
 }
 
 export type GameMaxAggregateInputType = {
   id?: true
+  name?: true
   createdAt?: true
 }
 
 export type GameCountAggregateInputType = {
   id?: true
+  name?: true
   createdAt?: true
   _all?: true
 }
@@ -163,6 +169,7 @@ export type GameGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type GameGroupByOutputType = {
   id: number
+  name: string
   createdAt: Date
   _count: GameCountAggregateOutputType | null
   _avg: GameAvgAggregateOutputType | null
@@ -191,6 +198,7 @@ export type GameWhereInput = {
   OR?: Prisma.GameWhereInput[]
   NOT?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
   id?: Prisma.IntFilter<"Game"> | number
+  name?: Prisma.StringFilter<"Game"> | string
   createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   teams?: Prisma.TeamListRelationFilter
   rounds?: Prisma.RoundListRelationFilter
@@ -198,6 +206,7 @@ export type GameWhereInput = {
 
 export type GameOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   teams?: Prisma.TeamOrderByRelationAggregateInput
   rounds?: Prisma.RoundOrderByRelationAggregateInput
@@ -208,6 +217,7 @@ export type GameWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
   OR?: Prisma.GameWhereInput[]
   NOT?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
+  name?: Prisma.StringFilter<"Game"> | string
   createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   teams?: Prisma.TeamListRelationFilter
   rounds?: Prisma.RoundListRelationFilter
@@ -215,6 +225,7 @@ export type GameWhereUniqueInput = Prisma.AtLeast<{
 
 export type GameOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.GameCountOrderByAggregateInput
   _avg?: Prisma.GameAvgOrderByAggregateInput
@@ -228,10 +239,12 @@ export type GameScalarWhereWithAggregatesInput = {
   OR?: Prisma.GameScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GameScalarWhereWithAggregatesInput | Prisma.GameScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Game"> | number
+  name?: Prisma.StringWithAggregatesFilter<"Game"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Game"> | Date | string
 }
 
 export type GameCreateInput = {
+  name?: string
   createdAt?: Date | string
   teams?: Prisma.TeamCreateNestedManyWithoutGameInput
   rounds?: Prisma.RoundCreateNestedManyWithoutGameInput
@@ -239,12 +252,14 @@ export type GameCreateInput = {
 
 export type GameUncheckedCreateInput = {
   id?: number
+  name?: string
   createdAt?: Date | string
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutGameInput
   rounds?: Prisma.RoundUncheckedCreateNestedManyWithoutGameInput
 }
 
 export type GameUpdateInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teams?: Prisma.TeamUpdateManyWithoutGameNestedInput
   rounds?: Prisma.RoundUpdateManyWithoutGameNestedInput
@@ -252,6 +267,7 @@ export type GameUpdateInput = {
 
 export type GameUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teams?: Prisma.TeamUncheckedUpdateManyWithoutGameNestedInput
   rounds?: Prisma.RoundUncheckedUpdateManyWithoutGameNestedInput
@@ -259,15 +275,18 @@ export type GameUncheckedUpdateInput = {
 
 export type GameCreateManyInput = {
   id?: number
+  name?: string
   createdAt?: Date | string
 }
 
 export type GameUpdateManyMutationInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type GameUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -283,6 +302,7 @@ export type GameScalarRelationFilter = {
 
 export type GameCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -292,11 +312,13 @@ export type GameAvgOrderByAggregateInput = {
 
 export type GameMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type GameMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -335,12 +357,14 @@ export type GameUpdateOneRequiredWithoutTeamsNestedInput = {
 }
 
 export type GameCreateWithoutRoundsInput = {
+  name?: string
   createdAt?: Date | string
   teams?: Prisma.TeamCreateNestedManyWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutRoundsInput = {
   id?: number
+  name?: string
   createdAt?: Date | string
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutGameInput
 }
@@ -362,23 +386,27 @@ export type GameUpdateToOneWithWhereWithoutRoundsInput = {
 }
 
 export type GameUpdateWithoutRoundsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teams?: Prisma.TeamUpdateManyWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutRoundsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teams?: Prisma.TeamUncheckedUpdateManyWithoutGameNestedInput
 }
 
 export type GameCreateWithoutTeamsInput = {
+  name?: string
   createdAt?: Date | string
   rounds?: Prisma.RoundCreateNestedManyWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutTeamsInput = {
   id?: number
+  name?: string
   createdAt?: Date | string
   rounds?: Prisma.RoundUncheckedCreateNestedManyWithoutGameInput
 }
@@ -400,12 +428,14 @@ export type GameUpdateToOneWithWhereWithoutTeamsInput = {
 }
 
 export type GameUpdateWithoutTeamsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rounds?: Prisma.RoundUpdateManyWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutTeamsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rounds?: Prisma.RoundUncheckedUpdateManyWithoutGameNestedInput
 }
@@ -452,6 +482,7 @@ export type GameCountOutputTypeCountRoundsArgs<ExtArgs extends runtime.Types.Ext
 
 export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   createdAt?: boolean
   teams?: boolean | Prisma.Game$teamsArgs<ExtArgs>
   rounds?: boolean | Prisma.Game$roundsArgs<ExtArgs>
@@ -460,20 +491,23 @@ export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type GameSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["game"]>
 
 export type GameSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["game"]>
 
 export type GameSelectScalar = {
   id?: boolean
+  name?: boolean
   createdAt?: boolean
 }
 
-export type GameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt", ExtArgs["result"]["game"]>
+export type GameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["game"]>
 export type GameInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teams?: boolean | Prisma.Game$teamsArgs<ExtArgs>
   rounds?: boolean | Prisma.Game$roundsArgs<ExtArgs>
@@ -490,6 +524,7 @@ export type $GamePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    name: string
     createdAt: Date
   }, ExtArgs["result"]["game"]>
   composites: {}
@@ -917,6 +952,7 @@ export interface Prisma__GameClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface GameFieldRefs {
   readonly id: Prisma.FieldRef<"Game", 'Int'>
+  readonly name: Prisma.FieldRef<"Game", 'String'>
   readonly createdAt: Prisma.FieldRef<"Game", 'DateTime'>
 }
     

@@ -12,7 +12,7 @@ export default async function Page({
       id: Number(gameId),
     },
     include: {
-      rounds: true,
+      rounds: { orderBy: { index: "asc" }, take: 1 },
     },
   });
 
@@ -20,7 +20,7 @@ export default async function Page({
     notFound();
   }
 
-  const firstRoundId = game.rounds[0].id;
+  const firstRoundId = game.rounds[0]?.id;
 
   if (!firstRoundId) {
     notFound();

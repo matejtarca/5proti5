@@ -14,7 +14,7 @@ export default async function Page({
       id: Number(gameId),
     },
     include: {
-      teams: true,
+      teams: { orderBy: { id: "asc" } },
     },
   });
 

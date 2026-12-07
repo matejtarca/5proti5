@@ -17,7 +17,7 @@ export default async function Page({
       answers: true,
       game: {
         include: {
-          teams: true,
+          teams: { orderBy: { id: "asc" } },
         },
       },
     },

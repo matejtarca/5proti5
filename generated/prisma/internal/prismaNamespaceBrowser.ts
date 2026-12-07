@@ -107,6 +107,7 @@ export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof Team
 
 export const GameScalarFieldEnum = {
   id: 'id',
+  name: 'name',
   createdAt: 'createdAt'
 } as const
 

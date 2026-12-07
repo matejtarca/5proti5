@@ -46,6 +46,7 @@ model Team {
 
 model Game {
   id        Int      @id @default(autoincrement())
+  name      String   @default("")
   createdAt DateTime @default(now())
   teams     Team[]
   rounds    Round[]

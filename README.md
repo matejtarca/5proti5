@@ -8,7 +8,7 @@ Make sure you have Node.js installed (at least version 18.7 but preferably the n
 
 1. Fill out the `.env` file with `DATABASE_URL` variable pointing to a file that will be used for the sqlite3 database (it doesn't have to exist). E.g.:
 ```
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="file:./prisma/dev.db"
 ```
 2. Install all dependcies by running
 ```
@@ -25,8 +25,8 @@ pnpm dev
 
 ## Using the application
 
-- First fill out the rounds with answers in the database. Currently only options to do this is by manually editing the local database.
-- Navigate to `localhost:3000` and click on start game
+- Open `localhost:3000/admin` to set up the show: create a game, name its two teams, add rounds (question, points multiplier, up to 9 answers with points), reorder or edit everything, and adjust team scores.
+- Start the game from the admin (the **Start** button, or **Play** on a round to jump to it), or navigate to `localhost:3000` and click on start game
 - The game is controlled by keyboard as follows:
   - `1-9` reveals the corresponding answer
   - `x` marks wrong answer (if in initial state the X will be displayed globally, otherwise it will be assigned to current team).
